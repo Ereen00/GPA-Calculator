@@ -65,6 +65,28 @@
   // Global vars for simulator
   let globalTotalPoints = 0;
   let globalTotalCredits = 0;
+  let globalFailedCredits = 0; // FF ile kalan dersler: mezun olmak için tekrar alınmalı
+  let globalPassCredits = 0;   // P ile geçilen dersler: mezuniyet kredisine sayılır, GNO'ya girmez
+
+  /* Mezuniyet projeksiyonu için temel değerler.
+     FF'li bir dersle mezun olunamaz: o ders mutlaka tekrar alınır ve tekrarın notu
+     FF'nin yerine geçer. Bu yüzden FF'ler "tamamlanmış" sayılmaz; kredileri kalan
+     krediye eklenir, 0 puanları mevcut toplamdan zaten 0 olarak çıkar.
+     Mezuniyet GNO'sunun paydası = geçilen notlu kredi + kalan kredi (P'ler hariç). */
+  function simBase(targetCredits) {
+    const passedGraded = globalTotalCredits - globalFailedCredits;
+    const remaining = Math.max(targetCredits - passedGraded - globalPassCredits, globalFailedCredits);
+    return {
+      points: globalTotalPoints, // FF'lerin katkısı zaten 0
+      remaining: remaining,
+      denominator: passedGraded + remaining
+    };
+  }
+
+  function withFailNote(text) {
+    if (globalFailedCredits <= 0) return text;
+    return text + ' ' + tr('stats.sim.ffNote').replace('{f}', globalFailedCredits);
+  }
 
   // --- Statistical Helpers ---
   const mean = arr => arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0;
@@ -182,7 +204,8 @@
     const futureGrade = document.getElementById('future-grade').value;
     const futurePoints = gradeMap[futureGrade];
 
-    const remainingCredits = targetCredits - globalTotalCredits;
+    const base = simBase(targetCredits);
+    const remainingCredits = base.remaining;
 
     const infoDiv = document.getElementById('sim-info');
     const resDiv = document.getElementById('projected-gpa');
@@ -191,10 +214,10 @@
       resDiv.textContent = (globalTotalPoints / globalTotalCredits).toFixed(2);
       infoDiv.textContent = tr('stats.sim.done');
     } else {
-      const projectedTotalPoints = globalTotalPoints + (remainingCredits * futurePoints);
-      const projectedGPA = projectedTotalPoints / targetCredits;
+      const projectedTotalPoints = base.points + (remainingCredits * futurePoints);
+      const projectedGPA = projectedTotalPoints / base.denominator;
       resDiv.textContent = projectedGPA.toFixed(2);
-      infoDiv.textContent = tr('stats.sim.projection').replace('{n}', remainingCredits).replace('{g}', futureGrade);
+      infoDiv.textContent = withFailNote(tr('stats.sim.projection').replace('{n}', remainingCredits).replace('{g}', futureGrade));
     }
   }
 
@@ -206,7 +229,8 @@
     const targetCredits = parseFloat(document.getElementById('grad-credits').value) || 146;
     const targetInput = parseFloat(document.getElementById('target-gpa').value);
     const targetGpa = isNaN(targetInput) ? 3.0 : Math.min(4, Math.max(0, targetInput));
-    const remainingCredits = targetCredits - globalTotalCredits;
+    const base = simBase(targetCredits);
+    const remainingCredits = base.remaining;
 
     const resDiv = document.getElementById('required-avg');
     const infoDiv = document.getElementById('required-info');
@@ -217,20 +241,20 @@
       return;
     }
 
-    const required = (targetGpa * targetCredits - globalTotalPoints) / remainingCredits;
-    const maxPossible = (globalTotalPoints + 4 * remainingCredits) / targetCredits;
+    const required = (targetGpa * base.denominator - base.points) / remainingCredits;
+    const maxPossible = (base.points + 4 * remainingCredits) / base.denominator;
 
     if (required > 4) {
       resDiv.textContent = '> 4.00';
-      infoDiv.textContent = tr('stats.sim.unreachable').replace('{max}', maxPossible.toFixed(2));
+      infoDiv.textContent = withFailNote(tr('stats.sim.unreachable').replace('{max}', maxPossible.toFixed(2)));
     } else if (required <= 0) {
       resDiv.textContent = '0.00';
-      infoDiv.textContent = tr('stats.sim.secured').replace('{t}', targetGpa.toFixed(2));
+      infoDiv.textContent = withFailNote(tr('stats.sim.secured').replace('{t}', targetGpa.toFixed(2)));
     } else {
       // Yukarı yuvarla: gösterilen değerin altında kalmak hedefi kaçırır
       const shown = (Math.ceil(required * 100) / 100).toFixed(2);
       resDiv.textContent = shown;
-      infoDiv.textContent = tr('stats.sim.required').replace('{n}', remainingCredits).replace('{x}', shown).replace('{t}', targetGpa.toFixed(2));
+      infoDiv.textContent = withFailNote(tr('stats.sim.required').replace('{n}', remainingCredits).replace('{x}', shown).replace('{t}', targetGpa.toFixed(2)));
     }
   }
 
@@ -296,6 +320,8 @@
     const cumulativeGPA = gpaStats.perSemester.map(p => p.runningGpa);
     globalTotalPoints = gpaStats.overall.points;
     globalTotalCredits = gpaStats.overall.credits;
+    globalFailedCredits = gpaStats.overall.failedCredits || 0;
+    globalPassCredits = gpaStats.overall.passCredits || 0;
     updateSimulators();
 
     // --- 3. Seasonal Logic ---

@@ -332,6 +332,10 @@
     'stats.sim.remaining': { tr: 'Kalan Kredi: {n}', en: 'Remaining Credit: {n}' },
     'stats.sim.done': { tr: 'Tebrikler! Mezuniyet kredisini zaten tamamladınız.', en: 'Congratulations! You have already completed the graduation credits.' },
     'stats.sim.projection': { tr: 'Kalan {n} kredinin hepsini {g} alırsanız.', en: 'If you get {g} in all {n} remaining credits.' },
+    'stats.sim.ffNote': {
+      tr: '(FF ile kaldığınız {f} kredilik dersin tekrarı dahildir: FF ile mezun olunamaz, tekrarın notu FF\'nin yerine geçer.)',
+      en: '(Includes retaking the {f} credits you failed with FF: you cannot graduate with an FF, and the retake grade replaces it.)'
+    },
     'stats.sim.targetGpa': { tr: 'Hedef Genel Not Ortalaması', en: 'Target Cumulative GPA' },
     'stats.sim.reverseHelp': {
       tr: 'Tersten hesap: hedeflediğiniz mezuniyet ortalamasını girin; kalan kredide tutturmanız gereken ağırlıklı ortalamayı görün. Onur için 3.00, yüksek onur için 3.50, mezuniyet için 2.00 deneyin.',

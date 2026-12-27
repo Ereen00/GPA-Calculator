@@ -117,6 +117,7 @@
     var groups = groupAttempts(semesters, endIdx);
 
     var points = 0, credits = 0, attempted = 0, completed = 0;
+    var failedCredits = 0, passCredits = 0;
     groups.forEach(function (attempts) {
       var latest = countedAttempt(attempts);
       if (latest) {
@@ -126,6 +127,7 @@
         points += g * cr;
         credits += cr;
         if (g > 0) completed += cr;
+        else failedCredits += cr; // FF ile kalan: mezuniyet için tekrar alınmalı
       }
       // Denenen kredi: dersin en son denemesinin durumuna göre
       // (devam eden dersler de denenmiş sayılır; çekilenler sayılmaz)
@@ -136,6 +138,7 @@
       // Geçti (P) ile sonuçlanan ders: ortalamaya girmez, krediyi tamamlatır
       if (!latest && countsForGpa(latestAny.course.status) && isPass(latestAny.course.grade)) {
         completed += courseCredit(latestAny.course);
+        passCredits += courseCredit(latestAny.course);
       }
       if (countsAsAttempt(latestAny.course.status)) {
         attempted += courseCredit(latestAny.course);
@@ -147,7 +150,9 @@
       points: points,
       credits: credits,
       attempted: attempted,
-      completed: completed
+      completed: completed,
+      failedCredits: failedCredits, // en son sonucu FF olan derslerin kredisi
+      passCredits: passCredits      // P ile geçilen (ortalamaya girmeyen) kredi
     };
   }
 
@@ -183,7 +188,7 @@
 
     var overall = semesters.length
       ? cumulative(semesters, semesters.length - 1)
-      : { gpa: 0, points: 0, credits: 0, attempted: 0, completed: 0 };
+      : { gpa: 0, points: 0, credits: 0, attempted: 0, completed: 0, failedCredits: 0, passCredits: 0 };
 
     /* Sonradan tekrar edilen derslerin adları (satır renklendirme: "etkisiz" dersler) */
     var repeatedTargets = new Set();
