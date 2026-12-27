@@ -110,6 +110,27 @@
       en: "View your term-by-term trend, grade distribution, credit accumulation and a graduation-average simulation as charts. See in numbers how much each term carries your average."
     },
 
+    /* ================= Ana sayfa: Yenilikler ================= */
+    'news.eyebrow': { tr: "Yenilikler", en: "What's New" },
+    'news.title': { tr: "Son güncellemeler", en: "Latest updates" },
+    'news.lead': { tr: "Sizden gelen geri bildirimlerle araç sürekli gelişiyor. Son eklenenler:", en: "The tool keeps improving thanks to your feedback. Here is what's new:" },
+    'news.date1': { tr: "Aralık 2026", en: "December 2026" },
+    'news.n1.title': { tr: "Geçti/Kaldı (P) notu desteği", en: "Pass/fail (P) grade support" },
+    'news.n1.desc': {
+      tr: "Pass/fail ile değerlendirilen dersler için planlayıcıya P notu eklendi. P aldığınız dersin kredisi tamamlanan krediye eklenir ama SPA ve GPA hesabına girmez; tıpkı resmî transkriptte olduğu gibi. Transkript yükleyici de bu dersleri artık P notuyla aktarıyor.",
+      en: "The planner now has a P grade for pass/fail courses. A course with a P adds its credits to your completed credits but stays out of the SPA and GPA, exactly as on the official transcript. The transcript loader now imports these courses with a P as well."
+    },
+    'news.n2.title': { tr: "Dil dersleri ders önerisinde", en: "Language courses in course suggestions" },
+    'news.n2.desc': {
+      tr: "Modern Diller Birimi'nin yaklaşık 200 dersi kataloğa eklendi: İspanyolca, Fransızca, Almanca, İtalyanca, Rusça, Japonca, Çince, Korece, Arapça, Portekizce ve daha fazlası. Artık \"SPA 4\" ya da \"ispanyolca\" yazdığınızda dersler önünüze geliyor.",
+      en: "About 200 courses from the Modern Languages Unit were added to the catalog: Spanish, French, German, Italian, Russian, Japanese, Chinese, Korean, Arabic, Portuguese and more. Typing \"SPA 4\" or \"spanish\" now brings them up."
+    },
+    'news.n3.title': { tr: "Mezuniyet simülatöründe FF düzeltmesi", en: "FF fix in the graduation simulator" },
+    'news.n3.desc': {
+      tr: "FF ile mezun olunamadığı için simülatör artık FF'li dersleri tekrar alınacak ders olarak hesaplıyor: kredileri kalan krediye eklenir ve seçtiğiniz not FF'nin yerine geçer. \"Bundan sonra hepsini AA alsam\" sonucu böylece gerçeğe çok daha yakın.",
+      en: "Since you cannot graduate with an FF, the simulator now treats FF courses as courses to be retaken: their credits are added to the remaining credits and the grade you pick replaces the FF. The \"what if I get AA in everything from now on\" result is now much closer to reality."
+    },
+
     /* ================= Ana sayfa: SSS ================= */
     'faq.eyebrow': { tr: "Sıkça Sorulan Sorular", en: "Frequently Asked Questions" },
     'faq.title': { tr: "Merak edilenler", en: "Common questions" },

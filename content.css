@@ -397,6 +397,56 @@
 }
 
 /* ============================================================
+   YENİLİKLER (ana sayfa)
+   ============================================================ */
+.changelog {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin: 2em 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.changelog li {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px 24px 26px;
+}
+
+.changelog-date {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  border-radius: 999px;
+  padding: 3px 10px;
+  margin-bottom: 14px;
+}
+
+.changelog h3 {
+  font-size: 1.12rem;
+  margin: 0 0 8px;
+}
+
+.changelog p {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+@media (max-width: 900px) {
+  .changelog {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
    SIKÇA SORULAN SORULAR
    ============================================================ */
 .faq {
