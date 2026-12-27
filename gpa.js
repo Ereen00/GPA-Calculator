@@ -19,6 +19,12 @@
     return isNaN(num) ? NaN : num;
   }
 
+  /* Geçti/Kaldı (pass/fail) dersinde 'P': krediyi tamamlatır ama
+     ortalamaya (SPA/GPA) girmez — transkriptteki "+1" kredi gibi. */
+  function isPass(grade) {
+    return String(grade || '').trim().toUpperCase() === 'P';
+  }
+
   function courseCredit(course) {
     var cr = parseFloat(course.credit);
     return (isNaN(cr) || cr <= 0) ? null : cr;
@@ -127,6 +133,10 @@
       attempts.forEach(function (a) {
         if (a.semIdx > latestAny.semIdx) latestAny = a;
       });
+      // Geçti (P) ile sonuçlanan ders: ortalamaya girmez, krediyi tamamlatır
+      if (!latest && countsForGpa(latestAny.course.status) && isPass(latestAny.course.grade)) {
+        completed += courseCredit(latestAny.course);
+      }
       if (countsAsAttempt(latestAny.course.status)) {
         attempted += courseCredit(latestAny.course);
       }
@@ -155,6 +165,8 @@
           points += g * cr;
           credits += cr;
           if (g > 0) completed += cr;
+        } else if (countsForGpa(course.status) && isPass(course.grade)) {
+          completed += cr;
         }
       });
       var running = cumulative(semesters, idx);
@@ -227,6 +239,7 @@
   global.GPACalc = {
     GRADE_MAP: GRADE_MAP,
     gradeValue: gradeValue,
+    isPass: isPass,
     computeAll: computeAll,
     subjectOf: subjectOf,
     bySubject: bySubject

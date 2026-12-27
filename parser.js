@@ -282,6 +282,9 @@
           // İzinli dönem: ders alınmamış sayılır
           status = 'not taken';
           grade = '';
+        } else if (grade === 'P' && credit !== '0') {
+          // Geçti/Kaldı dersi: kredi tamamlanır, ortalamaya girmez (gpa.js isPass)
+          status = 'taken';
         } else if (credit === '0' || grade === 'NC' || grade === 'P' || grade === 'RM') {
           status = 'non credit';
           if (grade !== 'FF') grade = '';

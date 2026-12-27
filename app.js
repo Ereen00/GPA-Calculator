@@ -24,7 +24,7 @@
     { value: 'non credit', i18n: 'editor.status.nonCredit' }
   ];
   var VALID_STATUSES = STATUS_OPTIONS.map(function (o) { return o.value; });
-  var GRADE_OPTIONS = ['AA', 'BA', 'BB', 'CB', 'CC', 'DC', 'DD', 'FF', 'W', ''];
+  var GRADE_OPTIONS = ['AA', 'BA', 'BB', 'CB', 'CC', 'DC', 'DD', 'FF', 'P', 'W', ''];
   var REPEAT_CANDIDATE_GRADES = ['DC', 'DD', 'FF'];
 
   // ---------- Durum ----------
